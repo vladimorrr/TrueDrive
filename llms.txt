@@ -1,0 +1,21 @@
+# TrueDrive
+
+> TrueDrive is a free native macOS app (Apple Silicon and Intel, macOS 13+) for testing storage devices: internal and external SSDs, hard drives, USB flash drives, and SD/microSD cards. Source code is public on GitHub under the PolyForm Noncommercial License 1.0.0 (free for personal and non-commercial use; resale not allowed).
+
+TrueDrive is a CrystalDiskInfo alternative for Mac, an H2testw / f3 alternative for Mac with a GUI, a disk speed test, and a bad sector scanner in one app.
+
+## Features
+
+- Health check (S.M.A.R.T.): health percentage, GOOD / CAUTION / BAD status, temperature, power-on hours, data written (TBW), media errors. Native NVMe SMART (Apple Silicon and T2 Intel Mac SSDs, Thunderbolt NVMe) and ATA SMART (SATA), no kernel extension or password needed. Detects USB sticks and SD cards that have locked themselves read-only.
+- Fake Check: detects counterfeit USB flash drives and SD cards with inflated capacity by filling free space with verifiable data and reading every byte back. Verdict GENUINE / FAKE (with real capacity) / DAMAGED. Existing files are not deleted.
+- Fix fake drive: repartitions a counterfeit drive to its real working capacity.
+- Speed test: sequential and 4K random read/write with uncached I/O; read-only test for protected drives; live I/O activity; USB link-speed detection.
+- Surface scan: read-only scan of every sector with a color map of slow and unreadable areas.
+- Erase / format: exFAT, FAT32, APFS, Mac OS Extended with SD-card-correct defaults, two-step confirmation and a 3-second hold. The drive running macOS can never be erased.
+
+## Links
+
+- Repository: https://github.com/vladimorrr/TrueDrive
+- Download: https://github.com/vladimorrr/TrueDrive/releases/latest
+- How it works: https://github.com/vladimorrr/TrueDrive/blob/main/docs/HOW-IT-WORKS.md
+- License: https://github.com/vladimorrr/TrueDrive/blob/main/LICENSE

@@ -1,0 +1,38 @@
+name: Release
+# Builds the universal app and branded DMG and attaches them to a GitHub release.
+# Run manually from the Actions tab (or locally with ./scripts/build-app.sh && ./scripts/make-dmg.sh).
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: "Version to release (e.g. 1.0.1)"
+        required: true
+permissions:
+  contents: write
+jobs:
+  release:
+    runs-on: macos-15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Test
+        run: swift test
+      - name: Build app and DMG
+        env:
+          VERSION: ${{ inputs.version }}
+        run: |
+          echo "$VERSION" > VERSION
+          ./scripts/build-app.sh
+          ./scripts/make-dmg.sh
+          (cd dist && ditto -c -k --keepParent TrueDrive.app "TrueDrive-${VERSION}-mac.zip")
+      - name: Publish
+        env:
+          GH_TOKEN: ${{ github.token }}
+          VERSION: ${{ inputs.version }}
+        run: |
+          TAG="v${VERSION}"
+          FILES="dist/TrueDrive-${VERSION}.dmg dist/TrueDrive-${VERSION}.dmg.sha256 dist/TrueDrive-${VERSION}-mac.zip"
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            gh release upload "$TAG" $FILES --clobber
+          else
+            gh release create "$TAG" --title "TrueDrive ${VERSION}" --generate-notes $FILES
+          fi
