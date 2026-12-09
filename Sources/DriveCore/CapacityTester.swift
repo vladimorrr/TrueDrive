@@ -62,6 +62,12 @@ public final class CapacityTester {
         public var bytesPerSecond: Double
         public var okBytes: Int64
         public var badBytes: Int64
+
+        public init(phase: Phase, bytesDone: Int64, bytesTotal: Int64, bytesPerSecond: Double, okBytes: Int64, badBytes: Int64) {
+            self.phase = phase; self.bytesDone = bytesDone; self.bytesTotal = bytesTotal
+            self.bytesPerSecond = bytesPerSecond; self.okBytes = okBytes; self.badBytes = badBytes
+        }
+
         public var fraction: Double { bytesTotal > 0 ? min(1, Double(bytesDone) / Double(bytesTotal)) : 0 }
         public var secondsRemaining: Double {
             bytesPerSecond > 0 ? Double(max(0, bytesTotal - bytesDone)) / bytesPerSecond : .infinity

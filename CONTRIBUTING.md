@@ -76,11 +76,10 @@ macos ssd smart nvme sd-card usb-flash-drive fake-usb disk-health crystaldiskinf
 
 ## Screenshots
 
-The README screenshots are rendered from the real UI, offscreen:
+README screenshots are rendered from the real UI (offscreen, 2x) and framed with macOS window chrome:
 
 ```bash
-B=dist/TrueDrive.app/Contents/MacOS/TrueDrive
-$B --snapshot docs/images/screenshot-full.png --drive disk0
-$B --snapshot docs/images/screenshot-compact.png --compact --drive disk0
-$B --snapshot docs/images/screenshot-dark.png --dark --tool speed
+INTERNAL=disk0 EXTERNAL=disk4 ./scripts/make-screenshots.sh
 ```
+
+Pick an internal and an external disk from `swift run truedrive-cli list`. Nothing is written to either drive.

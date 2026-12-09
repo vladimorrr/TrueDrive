@@ -24,16 +24,9 @@
 
 TrueDrive is a native Mac app that does the jobs of **CrystalDiskInfo**, **H2testw / f3**, a **disk speed test** and a **bad sector scanner** in one small window. Check SSD health on your Mac with S.M.A.R.T. data (NVMe and SATA), find out whether a USB flash drive or SD card is a **fake with inflated capacity**, benchmark real read/write speed, and scan any drive for unreadable or slow sectors — without kernel extensions, accounts or telemetry.
 
-<table>
-  <tr>
-    <td align="center" width="50%"><img src="docs/images/screenshot-full.png" alt="TrueDrive full window mode showing SSD health, temperature and SMART data"></td>
-    <td align="center" width="50%"><img src="docs/images/screenshot-compact.png" alt="TrueDrive compact window mode showing a drive health ring"></td>
-  </tr>
-  <tr>
-    <td align="center"><sub><b>Full mode</b> — sidebar, health details, all tools</sub></td>
-    <td align="center"><sub><b>Compact mode</b> — the essentials in a small window</sub></td>
-  </tr>
-</table>
+<p align="center">
+  <img src="docs/images/hero.png" width="100%" alt="TrueDrive on macOS showing SSD health at 99% GOOD with temperature, power-on hours, data written and SMART details">
+</p>
 
 ## Why TrueDrive?
 
@@ -41,6 +34,40 @@ TrueDrive is a native Mac app that does the jobs of **CrystalDiskInfo**, **H2tes
 - **Private by design.** No telemetry, no network access, no accounts, no ads.
 - **Free, with public source code.** Read every line, build it yourself. Licensed for personal and non-commercial use, so nobody can resell it.
 - **Read-only by default.** Health checks and surface scans never write to your drive. Tests that write only ever use new temporary files in free space.
+
+## Take a tour
+
+<table>
+  <tr>
+    <td width="50%"><img src="docs/images/fake-check.png" alt="TrueDrive Fake Check verifying a USB flash drive with progress, time left and a live speed graph"></td>
+    <td width="50%"><img src="docs/images/speed-test.png" alt="TrueDrive speed test results in dark mode with sequential and 4K random read and write speeds"></td>
+  </tr>
+  <tr>
+    <td align="center"><b>Fake Check</b><br><sub>Spots counterfeit USB sticks and SD cards, with live progress and time left</sub></td>
+    <td align="center"><b>Speed Test</b><br><sub>Real read and write speeds, plus a warning when a slow USB port holds you back</sub></td>
+  </tr>
+  <tr>
+    <td width="50%"><img src="docs/images/surface-scan.png" alt="TrueDrive surface scan map showing good, slow and unreadable areas of a drive"></td>
+    <td width="50%"><img src="docs/images/new-device.png" alt="TrueDrive new device popup with quick actions for a newly connected USB drive"></td>
+  </tr>
+  <tr>
+    <td align="center"><b>Surface Scan</b><br><sub>Maps every sector: good, slow or unreadable. Read-only.</sub></td>
+    <td align="center"><b>Plug and go</b><br><sub>New drives pop up with one-click Health, Fake Check, Speed and Scan</sub></td>
+  </tr>
+  <tr>
+    <td width="50%"><img src="docs/images/erase.png" alt="TrueDrive erase and format dialog with exFAT, FAT32, APFS and Mac OS Extended options"></td>
+    <td width="50%"><img src="docs/images/settings.png" alt="TrueDrive settings with appearance, notifications, safety and privacy options"></td>
+  </tr>
+  <tr>
+    <td align="center"><b>Safe Erase / Format</b><br><sub>Smart defaults, a review step and a 3-second hold</sub></td>
+    <td align="center"><b>Settings</b><br><sub>Light and dark, °C/°F, notifications and safety switches</sub></td>
+  </tr>
+</table>
+
+<p align="center">
+  <img src="docs/images/compact.png" width="100%" alt="TrueDrive compact mode in light and dark: a small, tall window with the drive picker and tabs">
+  <br><b>Compact mode</b><br><sub>The whole app in a small, tall window that sits next to your other apps. One click to switch.</sub>
+</p>
 
 ## Features
 
@@ -185,6 +212,8 @@ See [SECURITY.md](SECURITY.md) for details and how to report a problem.
 1. Download **`TrueDrive-1.0.0.dmg`** from the [latest release](https://github.com/vladimorrr/TrueDrive/releases/latest) (one universal app for Apple Silicon and Intel, about 2 MB).
 2. Open it and drag **TrueDrive** into **Applications**.
 3. Open TrueDrive from Applications. The first time, macOS asks you to confirm (see below).
+
+<p align="center"><img src="docs/images/installer.png" width="520" alt="The TrueDrive installer: drag TrueDrive into Applications"></p>
 
 > [!NOTE]
 > TrueDrive is free and isn't notarized by Apple (that needs a paid developer account), so macOS asks you to confirm the first launch:

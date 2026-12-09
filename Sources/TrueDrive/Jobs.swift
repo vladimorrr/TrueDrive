@@ -29,6 +29,8 @@ struct SpeedHistory {
         if values.count > 240 { values.removeFirst(values.count - 240) }
     }
     mutating func reset() { values = []; last = 0 }
+    /// Screenshot mode only.
+    mutating func load(_ v: [Double]) { values = v }
     var peak: Double { values.max() ?? 0 }
     var average: Double { values.isEmpty ? 0 : values.reduce(0, +) / Double(values.count) }
 }
@@ -121,6 +123,11 @@ final class CapacityJob: ObservableObject {
 
     func reset() { if !isRunning { state = .idle; progress = nil; history.reset() } }
 
+    /// Screenshot mode only: shows a test in progress.
+    func loadDemo(drive: DriveInfo, progress p: CapacityTester.Progress, history h: [Double], started: Date) {
+        driveID = drive.id; state = .running; progress = p; history.load(h); startedAt = started
+    }
+
     func cancelAndCleanUpNow() {
         token?.cancel()
         if let v = volume { try? CapacityTester.removeTestFiles(volumePath: v.mountPath) }
@@ -212,6 +219,12 @@ final class BenchJob: ObservableObject {
     }
 
     func cancel() { token?.cancel() }
+
+    /// Screenshot mode only: shows finished results.
+    func loadDemo(drive: DriveInfo, results r: [BenchResult]) {
+        driveID = drive.id
+        for x in r { results[x.kind] = x }
+    }
 }
 
 // MARK: - Surface scan
@@ -274,6 +287,11 @@ final class ScanJob: ObservableObject {
                                      "Scanned \(ByteFormat.string(s.doneBytes)).",
                                      symbol: clean ? "checkmark.seal.fill" : "xmark.octagon.fill", tint: clean ? Palette.good : Palette.bad)
         }
+    }
+
+    /// Screenshot mode only: shows a scan in progress.
+    func loadDemo(drive: DriveInfo, snapshot snap: ScanSnapshot, history h: [Double], started: Date) {
+        driveID = drive.id; isRunning = true; snapshot = snap; history.load(h); startedAt = started
     }
 
     func cancel() { token?.cancel() }
